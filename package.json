@@ -11,8 +11,10 @@
     "strapi": "strapi"
   },
   "dependencies": {
+    "@strapi-community/plugin-redis": "^2.0.0",
     "@strapi/plugin-cloud": "5.0.0",
     "@strapi/plugin-users-permissions": "5.0.0",
+    "@strapi/provider-email-nodemailer": "^5.0.6",
     "@strapi/strapi": "5.0.0",
     "mysql2": "3.9.4",
     "react": "^18.0.0",

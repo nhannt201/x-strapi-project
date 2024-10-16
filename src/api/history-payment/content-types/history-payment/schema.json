@@ -1,0 +1,35 @@
+{
+  "kind": "collectionType",
+  "collectionName": "history_payments",
+  "info": {
+    "singularName": "history-payment",
+    "pluralName": "history-payments",
+    "displayName": "History Payment",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "paymentId": {
+      "type": "string"
+    },
+    "amount": {
+      "type": "integer"
+    },
+    "hasPaid": {
+      "type": "boolean",
+      "default": false
+    },
+    "users_permissions_user": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "isCancelled": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

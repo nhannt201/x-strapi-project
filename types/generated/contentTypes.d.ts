@@ -555,6 +555,42 @@ export interface ApiComponentComponent extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiHistoryPaymentHistoryPayment
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'history_payments';
+  info: {
+    singularName: 'history-payment';
+    pluralName: 'history-payments';
+    displayName: 'History Payment';
+    description: '';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    paymentId: Schema.Attribute.String;
+    amount: Schema.Attribute.Integer;
+    hasPaid: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    users_permissions_user: Schema.Attribute.Relation<
+      'oneToOne',
+      'plugin::users-permissions.user'
+    >;
+    isCancelled: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    createdAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    publishedAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::history-payment.history-payment'
+    >;
+  };
+}
+
 export interface ApiPageLayoutPageLayout extends Struct.CollectionTypeSchema {
   collectionName: 'page_layouts';
   info: {
@@ -586,6 +622,71 @@ export interface ApiPageLayoutPageLayout extends Struct.CollectionTypeSchema {
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::page-layout.page-layout'
+    >;
+  };
+}
+
+export interface ApiPaymentConfigPaymentConfig extends Struct.SingleTypeSchema {
+  collectionName: 'payment_configs';
+  info: {
+    singularName: 'payment-config';
+    pluralName: 'payment-configs';
+    displayName: 'Payment Config';
+    description: '';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    bank_number: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'090696969'>;
+    bank_name: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'CTY TNHH CONG NGHE PHAN MEM 5CANH'>;
+    amounts: Schema.Attribute.JSON;
+    countdown_seconds: Schema.Attribute.Integer &
+      Schema.Attribute.DefaultTo<1200>;
+    createdAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    publishedAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::payment-config.payment-config'
+    >;
+  };
+}
+
+export interface ApiPaymentGmailTokenPaymentGmailToken
+  extends Struct.SingleTypeSchema {
+  collectionName: 'payment_gmail_tokens';
+  info: {
+    singularName: 'payment-gmail-token';
+    pluralName: 'payment-gmail-tokens';
+    displayName: 'Payment Gmail Token';
+    description: '';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    tokens: Schema.Attribute.JSON;
+    access_token: Schema.Attribute.Text;
+    refresh_token: Schema.Attribute.Text;
+    createdAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    publishedAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::payment-gmail-token.payment-gmail-token'
     >;
   };
 }
@@ -622,6 +723,10 @@ export interface ApiProjectProject extends Struct.CollectionTypeSchema {
       'api::category.category'
     >;
     is_deleted: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    cover: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 40000;
+      }>;
     createdAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     publishedAt: Schema.Attribute.DateTime;
@@ -1050,7 +1155,10 @@ declare module '@strapi/strapi' {
       'plugin::users-permissions.user': PluginUsersPermissionsUser;
       'api::category.category': ApiCategoryCategory;
       'api::component.component': ApiComponentComponent;
+      'api::history-payment.history-payment': ApiHistoryPaymentHistoryPayment;
       'api::page-layout.page-layout': ApiPageLayoutPageLayout;
+      'api::payment-config.payment-config': ApiPaymentConfigPaymentConfig;
+      'api::payment-gmail-token.payment-gmail-token': ApiPaymentGmailTokenPaymentGmailToken;
       'api::project.project': ApiProjectProject;
       'api::template.template': ApiTemplateTemplate;
       'admin::permission': AdminPermission;

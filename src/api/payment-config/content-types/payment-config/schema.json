@@ -1,0 +1,31 @@
+{
+  "kind": "singleType",
+  "collectionName": "payment_configs",
+  "info": {
+    "singularName": "payment-config",
+    "pluralName": "payment-configs",
+    "displayName": "Payment Config",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "bank_number": {
+      "type": "string",
+      "default": "090696969"
+    },
+    "bank_name": {
+      "type": "string",
+      "default": "CTY TNHH CONG NGHE PHAN MEM 5CANH"
+    },
+    "amounts": {
+      "type": "json"
+    },
+    "countdown_seconds": {
+      "type": "integer",
+      "default": 1200
+    }
+  }
+}

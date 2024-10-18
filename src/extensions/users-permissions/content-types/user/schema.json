@@ -65,20 +65,32 @@
       "inversedBy": "users",
       "configurable": false
     },
+    "history_payments": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::history-payment.history-payment",
+      "mappedBy": "users_permissions_user"
+    },
     "projects": {
       "type": "relation",
       "relation": "oneToMany",
-      "target": "api::project.project"
+      "target": "api::project.project",
+      "mappedBy": "users_permissions_user"
     },
     "components": {
       "type": "relation",
       "relation": "oneToMany",
-      "target": "api::component.component"
+      "target": "api::component.component",
+      "mappedBy": "users_permissions_user"
     },
     "templates": {
       "type": "relation",
       "relation": "oneToMany",
-      "target": "api::template.template"
+      "target": "api::template.template",
+      "mappedBy": "users_permissions_user"
+    },
+    "user_info": {
+      "type": "json"
     }
   }
 }

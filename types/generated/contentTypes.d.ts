@@ -469,12 +469,17 @@ export interface PluginUsersPermissionsUser
       'manyToOne',
       'plugin::users-permissions.role'
     >;
+    history_payments: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::history-payment.history-payment'
+    >;
     projects: Schema.Attribute.Relation<'oneToMany', 'api::project.project'>;
     components: Schema.Attribute.Relation<
       'oneToMany',
       'api::component.component'
     >;
     templates: Schema.Attribute.Relation<'oneToMany', 'api::template.template'>;
+    user_info: Schema.Attribute.JSON;
     createdAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     publishedAt: Schema.Attribute.DateTime;
@@ -534,7 +539,7 @@ export interface ApiComponentComponent extends Struct.CollectionTypeSchema {
     name: Schema.Attribute.String & Schema.Attribute.Required;
     config: Schema.Attribute.JSON & Schema.Attribute.Required;
     users_permissions_user: Schema.Attribute.Relation<
-      'oneToOne',
+      'manyToOne',
       'plugin::users-permissions.user'
     >;
     is_default: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
@@ -565,17 +570,25 @@ export interface ApiHistoryPaymentHistoryPayment
     description: '';
   };
   options: {
-    draftAndPublish: true;
+    draftAndPublish: false;
   };
   attributes: {
-    paymentId: Schema.Attribute.String;
-    amount: Schema.Attribute.Integer;
+    paymentId: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 25;
+      }>;
+    amount: Schema.Attribute.Integer & Schema.Attribute.Required;
     hasPaid: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     users_permissions_user: Schema.Attribute.Relation<
-      'oneToOne',
+      'manyToOne',
       'plugin::users-permissions.user'
     >;
     isCancelled: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    types: Schema.Attribute.Enumeration<['in', 'out']> &
+      Schema.Attribute.DefaultTo<'in'>;
+    isSpent: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     createdAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     publishedAt: Schema.Attribute.DateTime;
@@ -715,7 +728,7 @@ export interface ApiProjectProject extends Struct.CollectionTypeSchema {
       'api::page-layout.page-layout'
     >;
     users_permissions_user: Schema.Attribute.Relation<
-      'oneToOne',
+      'manyToOne',
       'plugin::users-permissions.user'
     >;
     categories: Schema.Attribute.Relation<
@@ -757,7 +770,7 @@ export interface ApiTemplateTemplate extends Struct.CollectionTypeSchema {
     name: Schema.Attribute.String & Schema.Attribute.Required;
     config: Schema.Attribute.JSON & Schema.Attribute.Required;
     users_permissions_user: Schema.Attribute.Relation<
-      'oneToOne',
+      'manyToOne',
       'plugin::users-permissions.user'
     >;
     is_default: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;

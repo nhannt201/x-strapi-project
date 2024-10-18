@@ -8,15 +8,19 @@
     "description": ""
   },
   "options": {
-    "draftAndPublish": true
+    "draftAndPublish": false
   },
   "pluginOptions": {},
   "attributes": {
     "paymentId": {
-      "type": "string"
+      "type": "string",
+      "required": true,
+      "unique": true,
+      "maxLength": 25
     },
     "amount": {
-      "type": "integer"
+      "type": "integer",
+      "required": true
     },
     "hasPaid": {
       "type": "boolean",
@@ -24,10 +28,23 @@
     },
     "users_permissions_user": {
       "type": "relation",
-      "relation": "oneToOne",
-      "target": "plugin::users-permissions.user"
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "history_payments"
     },
     "isCancelled": {
+      "type": "boolean",
+      "default": false
+    },
+    "types": {
+      "type": "enumeration",
+      "enum": [
+        "in",
+        "out"
+      ],
+      "default": "in"
+    },
+    "isSpent": {
       "type": "boolean",
       "default": false
     }

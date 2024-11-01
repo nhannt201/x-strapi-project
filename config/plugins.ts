@@ -28,26 +28,27 @@ export default ({ env }) => ({
       },
     },
   },
-  redis: {
-    config: {
-      settings: {
-        debug: false,
-        enableRedlock: true,
-      },
-      connections: {
-        default: {
-          connection: {
-            host: "127.0.0.1",
-            port: 6379,
-            db: 0,
-          },
-          settings: {
-            debug: false,
-          },
-        },
-      },
-    },
-  },
+  // redis: {
+  //   config: {
+  //     settings: {
+  //       debug: false,
+  //       enableRedlock: true,
+  //     },
+  //     connections: {
+  //       default: {
+  //         connection: {
+  //           host: env("REDIS_HOST", "127.0.0.1"),
+  //           port: env.int("REDIS_PORT", 6379),
+  //           db: env.int("REDIS_DB", 0),
+  //           // password: env("REDIS_PASSWORD", null),
+  //         },
+  //         settings: {
+  //           debug: false,
+  //         },
+  //       },
+  //     },
+  //   },
+  // },
   upload: {
     config: {
       sizeLimit: 250 * 1024 * 1024, // 256mb in bytes
@@ -57,11 +58,9 @@ export default ({ env }) => ({
         },
       },
       breakpoints: {
-        xlarge: 1920,
         large: 1000,
         medium: 750,
         small: 500,
-        xsmall: 64,
       },
     },
   },

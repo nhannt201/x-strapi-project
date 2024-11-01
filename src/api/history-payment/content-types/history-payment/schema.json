@@ -47,6 +47,13 @@
     "isSpent": {
       "type": "boolean",
       "default": false
+    },
+    "note": {
+      "type": "string"
+    },
+    "invoiceGUID": {
+      "type": "string",
+      "unique": true
     }
   }
 }

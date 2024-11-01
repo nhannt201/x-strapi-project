@@ -49,8 +49,12 @@
       "default": false
     },
     "cover": {
-      "type": "text",
-      "maxLength": 40000
+      "allowedTypes": [
+        "images",
+        "files"
+      ],
+      "type": "media",
+      "multiple": false
     }
   }
 }

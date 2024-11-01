@@ -589,6 +589,8 @@ export interface ApiHistoryPaymentHistoryPayment
     types: Schema.Attribute.Enumeration<['in', 'out']> &
       Schema.Attribute.DefaultTo<'in'>;
     isSpent: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    note: Schema.Attribute.String;
+    invoiceGUID: Schema.Attribute.String & Schema.Attribute.Unique;
     createdAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     publishedAt: Schema.Attribute.DateTime;
@@ -736,10 +738,7 @@ export interface ApiProjectProject extends Struct.CollectionTypeSchema {
       'api::category.category'
     >;
     is_deleted: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
-    cover: Schema.Attribute.Text &
-      Schema.Attribute.SetMinMaxLength<{
-        maxLength: 40000;
-      }>;
+    cover: Schema.Attribute.Media<'images' | 'files'>;
     createdAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     publishedAt: Schema.Attribute.DateTime;

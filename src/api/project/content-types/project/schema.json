@@ -39,11 +39,6 @@
       "target": "plugin::users-permissions.user",
       "inversedBy": "projects"
     },
-    "categories": {
-      "type": "relation",
-      "relation": "oneToMany",
-      "target": "api::category.category"
-    },
     "is_deleted": {
       "type": "boolean",
       "default": false

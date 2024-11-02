@@ -32,11 +32,6 @@
       "relation": "oneToOne",
       "target": "api::project.project"
     },
-    "category": {
-      "type": "relation",
-      "relation": "oneToOne",
-      "target": "api::category.category"
-    },
     "data": {
       "type": "json",
       "required": true

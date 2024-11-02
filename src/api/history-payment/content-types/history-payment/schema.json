@@ -44,10 +44,6 @@
       ],
       "default": "in"
     },
-    "isSpent": {
-      "type": "boolean",
-      "default": false
-    },
     "note": {
       "type": "string"
     },

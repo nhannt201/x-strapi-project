@@ -83,12 +83,6 @@
       "target": "api::component.component",
       "mappedBy": "users_permissions_user"
     },
-    "templates": {
-      "type": "relation",
-      "relation": "oneToMany",
-      "target": "api::template.template",
-      "mappedBy": "users_permissions_user"
-    },
     "user_info": {
       "type": "json"
     }

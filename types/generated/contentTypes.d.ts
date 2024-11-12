@@ -378,7 +378,7 @@ export interface ApiComponentComponent extends Struct.CollectionTypeSchema {
     singularName: 'component';
   };
   options: {
-    draftAndPublish: true;
+    draftAndPublish: false;
   };
   attributes: {
     config: Schema.Attribute.JSON & Schema.Attribute.Required;
@@ -464,23 +464,24 @@ export interface ApiPageLayoutPageLayout extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    avatar: Schema.Attribute.Media<'images'>;
     config: Schema.Attribute.JSON & Schema.Attribute.Required;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     data: Schema.Attribute.JSON & Schema.Attribute.Required;
-    description: Schema.Attribute.Text;
     is_deleted: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    is_draft: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    is_published: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::page-layout.page-layout'
     > &
       Schema.Attribute.Private;
-    path: Schema.Attribute.String;
     project: Schema.Attribute.Relation<'oneToOne', 'api::project.project'>;
     publishedAt: Schema.Attribute.DateTime;
-    title: Schema.Attribute.String & Schema.Attribute.DefaultTo<'New Page'>;
+    thumbnail: Schema.Attribute.Media<'images'>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -531,9 +532,10 @@ export interface ApiProjectProject extends Struct.CollectionTypeSchema {
     singularName: 'project';
   };
   options: {
-    draftAndPublish: true;
+    draftAndPublish: false;
   };
   attributes: {
+    config: Schema.Attribute.JSON;
     cover: Schema.Attribute.Media<'images' | 'files'>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -543,7 +545,9 @@ export interface ApiProjectProject extends Struct.CollectionTypeSchema {
       'api::page-layout.page-layout'
     >;
     domain: Schema.Attribute.String;
+    favicon: Schema.Attribute.Media<'images' | 'files'>;
     is_deleted: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    is_published: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -557,6 +561,10 @@ export interface ApiProjectProject extends Struct.CollectionTypeSchema {
     >;
     publishedAt: Schema.Attribute.DateTime;
     subdomain: Schema.Attribute.String & Schema.Attribute.Required;
+    type: Schema.Attribute.Enumeration<
+      ['website', 'article', 'blog', 'profile']
+    > &
+      Schema.Attribute.DefaultTo<'website'>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -744,6 +752,10 @@ export interface PluginReviewWorkflowsWorkflow
       Schema.Attribute.Required &
       Schema.Attribute.Unique;
     publishedAt: Schema.Attribute.DateTime;
+    stageRequiredToPublish: Schema.Attribute.Relation<
+      'oneToOne',
+      'plugin::review-workflows.workflow-stage'
+    >;
     stages: Schema.Attribute.Relation<
       'oneToMany',
       'plugin::review-workflows.workflow-stage'
@@ -1058,9 +1070,21 @@ export interface PluginUsersPermissionsUser
       'manyToOne',
       'plugin::users-permissions.role'
     >;
+    total_media_sizes: Schema.Attribute.Decimal &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      > &
+      Schema.Attribute.DefaultTo<0>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    uploaded_media: Schema.Attribute.Media<
+      'images' | 'videos' | 'audios',
+      true
+    >;
     user_info: Schema.Attribute.JSON;
     username: Schema.Attribute.String &
       Schema.Attribute.Required &

@@ -1,7 +1,34 @@
 export default [
   "strapi::logger",
   "strapi::errors",
-  "strapi::security",
+  {
+    name: "strapi::security",
+    config: {
+      contentSecurityPolicy: {
+        useDefaults: true,
+        directives: {
+          "connect-src": ["'self'", "https:"],
+          "img-src": [
+            "'self'",
+            "data:",
+            "blob:",
+            "cdn.localhost:3000",
+            "media-cdn.s3-hcm5-r1.longvan.net",
+            "cdn.uyu.vn",
+          ],
+          "media-src": [
+            "'self'",
+            "data:",
+            "blob:",
+            "cdn.localhost:3000",
+            "media-cdn.s3-hcm5-r1.longvan.net",
+            "cdn.uyu.vn",
+          ],
+          upgradeInsecureRequests: null,
+        },
+      },
+    },
+  },
   "strapi::cors",
   "strapi::poweredBy",
   "strapi::query",
@@ -19,5 +46,5 @@ export default [
   "strapi::session",
   "strapi::favicon",
   "strapi::public",
-  // { name: "global::cache", resolve: "../src/middlewares/cache", config: {} },
+  { name: "global::cache", resolve: "../src/middlewares/cache", config: {} },
 ];

@@ -28,39 +28,46 @@ export default ({ env }) => ({
       },
     },
   },
-  // redis: {
-  //   config: {
-  //     settings: {
-  //       debug: false,
-  //       enableRedlock: true,
-  //     },
-  //     connections: {
-  //       default: {
-  //         connection: {
-  //           host: env("REDIS_HOST", "127.0.0.1"),
-  //           port: env.int("REDIS_PORT", 6379),
-  //           db: env.int("REDIS_DB", 0),
-  //           // password: env("REDIS_PASSWORD", null),
-  //         },
-  //         settings: {
-  //           debug: false,
-  //         },
-  //       },
-  //     },
-  //   },
-  // },
+  redis: {
+    config: {
+      settings: {
+        debug: false,
+        enableRedlock: true,
+      },
+      connections: {
+        default: {
+          connection: {
+            host: env("REDIS_HOST", "127.0.0.1"),
+            port: env.int("REDIS_PORT", 6379),
+            db: env.int("REDIS_DB", 0),
+          },
+          settings: {
+            debug: false,
+          },
+        },
+      },
+    },
+  },
   upload: {
     config: {
       sizeLimit: 250 * 1024 * 1024, // 256mb in bytes
+      provider: "aws-s3",
       providerOptions: {
-        localServer: {
-          maxage: 300000,
+        baseUrl: env("CDN_URL"),
+        // rootPath: env("CDN_ROOT_PATH"),
+        s3Options: {
+          credentials: {
+            accessKeyId: env("S3_ACCESS_KEY"),
+            secretAccessKey: env("S3_SECRET_KEY"),
+          },
+          endpoint: env("S3_ENDPOINT"), // Ví dụ: 'https://s3.longvan.net'
+          region: env("S3_REGION"), // Ví dụ: 'ap-southeast-1'
+          s3ForcePathStyle: true, // Bắt buộc cho dịch vụ tương thích S3
+          // baseUrl: env("S3_BASE_URL"),
         },
-      },
-      breakpoints: {
-        large: 1000,
-        medium: 750,
-        small: 500,
+        params: {
+          Bucket: env("S3_BUCKET"),
+        },
       },
     },
   },

@@ -85,6 +85,21 @@
     },
     "user_info": {
       "type": "json"
+    },
+    "uploaded_media": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "videos",
+        "audios"
+      ]
+    },
+    "total_media_sizes": {
+      "type": "decimal",
+      "default": 0,
+      "min": 0
     }
   }
 }

@@ -8,7 +8,7 @@
     "description": ""
   },
   "options": {
-    "draftAndPublish": true
+    "draftAndPublish": false
   },
   "pluginOptions": {},
   "attributes": {
@@ -28,11 +28,6 @@
       "relation": "oneToMany",
       "target": "api::page-layout.page-layout"
     },
-    "default_page": {
-      "type": "relation",
-      "relation": "oneToOne",
-      "target": "api::page-layout.page-layout"
-    },
     "users_permissions_user": {
       "type": "relation",
       "relation": "manyToOne",
@@ -44,12 +39,45 @@
       "default": false
     },
     "cover": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
       "allowedTypes": [
         "images",
         "files"
-      ],
+      ]
+    },
+    "is_published": {
+      "type": "boolean",
+      "default": false
+    },
+    "default_page": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::page-layout.page-layout"
+    },
+    "favicon": {
       "type": "media",
-      "multiple": false
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files"
+      ]
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "website",
+        "article",
+        "blog",
+        "profile"
+      ],
+      "default": "website",
+      "required": false
+    },
+    "config": {
+      "type": "json"
     }
   }
 }

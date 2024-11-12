@@ -12,17 +12,6 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "title": {
-      "type": "string",
-      "default": "New Page"
-    },
-    "path": {
-      "type": "string"
-    },
-    "description": {
-      "type": "text",
-      "required": false
-    },
     "config": {
       "type": "json",
       "required": true
@@ -39,6 +28,28 @@
     "is_deleted": {
       "type": "boolean",
       "default": false
+    },
+    "is_published": {
+      "type": "boolean",
+      "default": false
+    },
+    "is_draft": {
+      "type": "boolean",
+      "default": true
+    },
+    "thumbnail": {
+      "allowedTypes": [
+        "images"
+      ],
+      "type": "media",
+      "multiple": false
+    },
+    "avatar": {
+      "allowedTypes": [
+        "images"
+      ],
+      "type": "media",
+      "multiple": false
     }
   }
 }

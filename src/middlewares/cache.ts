@@ -14,12 +14,6 @@ function formatDate() {
 // Hàm để lấy màu cho trạng thái
 function colorizeStatus(status: string) {
   switch (status) {
-    case "HIT":
-      return `\x1b[32m${status}\x1b[0m`; // Xanh lá
-    case "MISS":
-      return `\x1b[33m${status}\x1b[0m`; // Vàng
-    case "SET":
-      return `\x1b[34m${status}\x1b[0m`; // Xanh dương
     case "CLEAR":
       return `\x1b[31m${status}\x1b[0m`; // Đỏ
     default:
@@ -32,65 +26,43 @@ function colorizeCache(text: string) {
   return `\x1b[35m${text}\x1b[0m`; // Màu tím cho "cache"
 }
 
+// Hàm sử dụng SCAN để xóa các khóa theo mẫu
+async function deleteKeysByPattern(pattern: string) {
+  let cursor: string = "0";
+  do {
+    const result = await redis.scan(cursor, "MATCH", pattern, "COUNT", 100);
+    cursor = result[0];
+    const keys = result[1];
+    if (keys.length > 0) {
+      await redis.del(...keys);
+    }
+  } while (cursor !== "0");
+}
+
 export default () => {
   return async (ctx, next) => {
     const startTime = Date.now();
 
-    // Bỏ qua cache cho /api/users/me
-    if (ctx.request.url === "/api/users/me") {
-      console.log(
-        `[${formatDate()}] ${colorizeCache("cache")}: SKIP ${ctx.request.method} ${ctx.request.url}`
-      );
-      await next();
-      return;
-    }
-
-    // Xác định cacheKey cho các yêu cầu GET
-    const cacheKey = `cache:${ctx.request.url}`;
-
-    // Kiểm tra cache cho các yêu cầu GET
-    if (ctx.request.method === "GET" && ctx.request.url.startsWith("/api")) {
-      const cachedResponse = await redis.get(cacheKey);
-
-      if (cachedResponse) {
+    // Xử lý các phương thức POST, PUT, DELETE trên các endpoint bắt đầu bằng /api/content-manager
+    if (
+      ["POST", "PUT", "DELETE"].includes(ctx.request.method) &&
+      ctx.request.url.startsWith("/content-manager/")
+    ) {
+      try {
+        // Xóa tất cả các khóa bắt đầu bằng "next:"
+        await deleteKeysByPattern("next:*");
         const duration = Date.now() - startTime;
         console.log(
-          `[${formatDate()}] ${colorizeCache("cache")}: ${colorizeStatus("HIT")} ${ctx.request.method} ${ctx.request.url} (${duration} ms) 200`
+          `[${formatDate()}] ${colorizeCache("cache")}: ${colorizeStatus("CLEAR")} Đã xóa tất cả các khóa bắt đầu bằng "next:" (${duration} ms)`
         );
-        ctx.body = JSON.parse(cachedResponse);
-        return;
+      } catch (error) {
+        const duration = Date.now() - startTime;
+        console.error(
+          `[${formatDate()}] ${colorizeCache("cache")}: Lỗi khi xóa các khóa bắt đầu bằng "next:" - ${error.message} (${duration} ms)`
+        );
       }
-
-      console.log(
-        `[${formatDate()}] ${colorizeCache("cache")}: ${colorizeStatus("MISS")} ${ctx.request.method} ${ctx.request.url}`
-      );
     }
 
     await next();
-
-    const duration = Date.now() - startTime;
-
-    // Lưu vào cache nếu là yêu cầu GET và trả về thành công
-    if (
-      ctx.response.status === 200 &&
-      ctx.request.method === "GET" &&
-      ctx.request.url.startsWith("/api")
-    ) {
-      await redis.set(cacheKey, JSON.stringify(ctx.body), "EX", 600); // TTL 600 giây
-      console.log(
-        `[${formatDate()}] ${colorizeCache("cache")}: ${colorizeStatus("SET")} ${ctx.request.method} ${ctx.request.url} (${duration} ms) 200`
-      );
-    }
-
-    // Xóa cache khi có yêu cầu POST, PUT hoặc DELETE cho các endpoint khác
-    if (
-      ["POST", "PUT", "DELETE"].includes(ctx.request.method) &&
-      ctx.request.url.startsWith("/api")
-    ) {
-      await redis.del(cacheKey); // Xóa cache cho URL này
-      console.log(
-        `[${formatDate()}] ${colorizeCache("cache")}: ${colorizeStatus("CLEAR")} ${ctx.request.method} ${ctx.request.url} (${duration} ms) ${ctx.response.status}`
-      );
-    }
   };
 };

@@ -1,0 +1,45 @@
+{
+  "kind": "collectionType",
+  "collectionName": "plan_upgrades",
+  "info": {
+    "singularName": "plan-upgrade",
+    "pluralName": "plan-upgrades",
+    "displayName": "Plan Upgrade",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "unique": true
+    },
+    "is_default": {
+      "type": "boolean",
+      "default": false
+    },
+    "features": {
+      "type": "json"
+    },
+    "priceMonthly": {
+      "type": "biginteger",
+      "default": "0"
+    },
+    "users": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "plugin::users-permissions.user",
+      "mappedBy": "plan_upgrade"
+    },
+    "code": {
+      "type": "string",
+      "default": "free"
+    },
+    "can_renewal": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

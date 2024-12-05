@@ -26,11 +26,6 @@
       "target": "plugin::users-permissions.user",
       "inversedBy": "components"
     },
-    "is_default": {
-      "type": "boolean",
-      "default": true,
-      "required": false
-    },
     "description": {
       "type": "text"
     },

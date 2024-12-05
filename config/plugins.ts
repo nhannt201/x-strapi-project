@@ -13,6 +13,9 @@ export default ({ env }) => ({
         logger: true,
         debug: true,
         maxConnections: 10000,
+        tls: {
+          rejectUnauthorized: false, // Bỏ qua xác thực chứng chỉ
+        },
       },
 
       settings: {
@@ -53,7 +56,7 @@ export default ({ env }) => ({
       sizeLimit: 250 * 1024 * 1024, // 256mb in bytes
       provider: "aws-s3",
       providerOptions: {
-        baseUrl: env("CDN_URL"),
+        // baseUrl: env("CDN_URL"),
         // rootPath: env("CDN_ROOT_PATH"),
         s3Options: {
           credentials: {
@@ -63,11 +66,17 @@ export default ({ env }) => ({
           endpoint: env("S3_ENDPOINT"), // Ví dụ: 'https://s3.longvan.net'
           region: env("S3_REGION"), // Ví dụ: 'ap-southeast-1'
           s3ForcePathStyle: true, // Bắt buộc cho dịch vụ tương thích S3
-          // baseUrl: env("S3_BASE_URL"),
         },
         params: {
           Bucket: env("S3_BUCKET"),
+          ACL: "private", // <== set ACL to private
+          signedUrlExpires: env("AWS_SIGNED_URL_EXPIRES", 15 * 60),
         },
+      },
+      actionOptions: {
+        upload: {},
+        uploadStream: {},
+        delete: {},
       },
     },
   },

@@ -100,6 +100,24 @@
       "type": "decimal",
       "default": 0,
       "min": 0
+    },
+    "plan_upgrade": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::plan-upgrade.plan-upgrade",
+      "inversedBy": "users"
+    },
+    "expiration_date": {
+      "type": "datetime"
+    },
+    "start_plan_date": {
+      "type": "datetime"
+    },
+    "feedbacks": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::feedback.feedback",
+      "mappedBy": "users_permissions_user"
     }
   }
 }

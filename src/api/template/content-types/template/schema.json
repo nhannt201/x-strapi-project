@@ -1,0 +1,42 @@
+{
+  "kind": "collectionType",
+  "collectionName": "templates",
+  "info": {
+    "singularName": "template",
+    "pluralName": "templates",
+    "displayName": "Template",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "website",
+        "article",
+        "blog",
+        "profile"
+      ]
+    },
+    "data": {
+      "type": "json",
+      "required": true
+    },
+    "name": {
+      "type": "string"
+    },
+    "path": {
+      "type": "string"
+    },
+    "imageUrl": {
+      "type": "string"
+    },
+    "config": {
+      "type": "json",
+      "required": true
+    }
+  }
+}

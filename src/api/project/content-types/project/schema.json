@@ -78,6 +78,9 @@
     },
     "config": {
       "type": "json"
+    },
+    "gtmId": {
+      "type": "string"
     }
   }
 }
